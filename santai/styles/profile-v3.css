@@ -1,0 +1,850 @@
+/* ============================================================
+   Santai · Brand Profile v3 — "Ascent to the Seventh Floor"
+   Heritage Navy expanded — 10 pages with vertical elevator rail.
+   ============================================================ */
+
+/* ─── V3 root page (A4 portrait, 794 × 1123 @ 96dpi) ─────── */
+.v3 {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  overflow: hidden;
+  background: var(--santai-cream-100);
+  color: var(--santai-brown-700);
+  font-family: var(--font-serif-body);
+  font-size: 13px;
+  line-height: 1.55;
+  isolation: isolate;
+}
+
+/* Palette tones — swappable via Tweaks */
+.v3.t-navy   { background: var(--santai-blue-900); color: var(--santai-cream-100); }
+.v3.t-cream  { background: var(--santai-cream-100); color: var(--santai-brown-700); }
+.v3.t-cream-50 { background: var(--santai-cream-50);  color: var(--santai-brown-700); }
+.v3.t-brown  { background: var(--santai-brown-700); color: var(--santai-cream-100); }
+.v3.t-blue   { background: var(--santai-blue);     color: var(--santai-cream-100); }
+.v3.t-orange { background: var(--santai-orange);   color: var(--santai-brown-900); }
+
+/* paper grain */
+.v3::before {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(63,23,4,0.025) 1px, transparent 1px);
+  background-size: 6px 6px;
+  z-index: 0;
+}
+.v3.t-navy::before, .v3.t-brown::before, .v3.t-blue::before {
+  background-image: radial-gradient(rgba(247,242,228,0.05) 1px, transparent 1px);
+}
+
+/* Page-level palette swap — global tweak */
+.palette-cream .v3.t-navy { background: var(--santai-cream-100); color: var(--santai-brown-700); }
+.palette-cream .v3.t-navy .v3-ink { color: var(--santai-brown-700); }
+.palette-brown .v3.t-navy { background: var(--santai-brown-700); }
+
+/* ─── Outer print bleed marks (toggle via Tweaks) ───────── */
+.v3 .print-marks {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.print-marks-on .v3 .print-marks { opacity: 1; }
+.v3 .print-marks::before, .v3 .print-marks::after,
+.v3 .print-marks > i {
+  content: "";
+  position: absolute;
+  background: var(--santai-brown-900);
+}
+.v3.t-navy .print-marks::before, .v3.t-navy .print-marks::after,
+.v3.t-navy .print-marks > i,
+.v3.t-brown .print-marks::before, .v3.t-brown .print-marks::after,
+.v3.t-brown .print-marks > i { background: var(--santai-cream-100); }
+
+/* Four corner crop marks (L-shaped) */
+.v3 .pm-tl-h, .v3 .pm-tl-v, .v3 .pm-tr-h, .v3 .pm-tr-v,
+.v3 .pm-bl-h, .v3 .pm-bl-v, .v3 .pm-br-h, .v3 .pm-br-v {
+  position: absolute;
+  background: currentColor;
+  opacity: 0.85;
+}
+.v3 .pm-h { height: 1px; width: 18px; }
+.v3 .pm-v { width: 1px; height: 18px; }
+
+/* ─── Top kicker bar ────────────────────────────────────── */
+.v3-head {
+  position: absolute;
+  top: 28px; left: 96px; right: 36px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  z-index: 6;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.v3-head__brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: inherit;
+}
+.v3-head__brand .han {
+  font-family: var(--font-serif);
+  margin-left: 6px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  opacity: 0.7;
+}
+.v3-head__rule {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.32;
+}
+.v3-head__section {
+  font-style: italic;
+  font-family: var(--font-serif-elegant);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  font-size: 10.5px;
+  opacity: 0.78;
+  text-transform: uppercase;
+}
+.v3-head__pageno {
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--santai-orange-300);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.v3.t-cream .v3-head__pageno, .v3.t-cream-50 .v3-head__pageno {
+  color: var(--santai-orange-700);
+}
+
+/* ─── Elevator rail (LEFT margin, all interior pages) ──── */
+.v3-rail {
+  position: absolute;
+  top: 56px;
+  bottom: 60px;
+  left: 38px;
+  width: 30px;
+  z-index: 7;
+  pointer-events: none;
+}
+.v3-rail__line {
+  position: absolute;
+  top: 28px; bottom: 28px; left: 14px;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.32;
+}
+.v3-rail__floor {
+  position: absolute;
+  left: 0;
+  width: 30px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.v3-rail__pip {
+  position: absolute;
+  left: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  opacity: 0.65;
+}
+.v3-rail__pip--on {
+  background: var(--santai-orange);
+  border-color: var(--santai-orange);
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(217,140,63,0.22);
+}
+.v3-rail__num {
+  position: absolute;
+  left: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+  white-space: nowrap;
+}
+.v3-rail__floor--on .v3-rail__num {
+  color: var(--santai-orange-300);
+  opacity: 1;
+  font-weight: 700;
+}
+.v3.t-cream .v3-rail__floor--on .v3-rail__num,
+.v3.t-cream-50 .v3-rail__floor--on .v3-rail__num { color: var(--santai-orange-700); }
+
+/* Rail label rotated, on the very left edge */
+.v3-rail__label {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+.v3-rail__top-label {
+  position: absolute;
+  top: -28px; left: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+.v3-rail__bot-label {
+  position: absolute;
+  bottom: -22px; left: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+/* ─── Body content area ─────────────────────────────────── */
+.v3-body {
+  position: relative;
+  z-index: 3;
+  padding: 86px 44px 64px 96px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* ─── Bottom location strip (footer band) ──────────────── */
+.v3-foot {
+  position: absolute;
+  left: 36px; right: 36px;
+  bottom: 22px;
+  height: 30px;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  background: var(--santai-blue-900);
+  color: var(--santai-orange-300);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.v3.t-cream .v3-foot, .v3.t-cream-50 .v3-foot { background: var(--santai-blue-900); }
+.v3.t-navy .v3-foot { background: var(--santai-blue); color: var(--santai-cream-100); }
+.v3-foot__pin { color: var(--santai-orange); font-size: 12px; line-height: 1; }
+.v3-foot__right {
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--santai-cream-100);
+  opacity: 0.82;
+  text-transform: none;
+}
+
+/* ─── Floor tag (chapter label, top-left of body) ─────── */
+.v3-floortag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px 5px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.88;
+}
+.v3-floortag__num {
+  background: var(--santai-orange);
+  color: var(--santai-brown-900);
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0;
+}
+
+/* ─── Display typography (v3) ─────────────────────────── */
+.v3-display {
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 0.96;
+  margin: 0;
+}
+.v3-display em {
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-weight: 500;
+}
+.v3-display--xl { font-size: 76px; }
+.v3-display--lg { font-size: 56px; }
+.v3-display--md { font-size: 40px; }
+.v3-display--sm { font-size: 28px; }
+
+.v3-eyebrow {
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--santai-orange-300);
+  margin: 0 0 12px 0;
+}
+.v3.t-cream .v3-eyebrow, .v3.t-cream-50 .v3-eyebrow {
+  color: var(--santai-orange-700);
+}
+
+.v3-lede {
+  font-family: var(--font-serif-body);
+  font-size: 16.5px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.88;
+  margin: 0;
+  max-width: 56ch;
+}
+.v3.t-navy .v3-lede, .v3.t-brown .v3-lede { opacity: 0.85; }
+
+.v3-body-text {
+  font-family: var(--font-serif-body);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: inherit;
+  opacity: 0.82;
+  margin: 0;
+}
+
+.v3-micro {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.v3-mini-head {
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--santai-orange-300);
+  margin: 0 0 4px 0;
+  font-weight: 500;
+}
+.v3.t-cream .v3-mini-head, .v3.t-cream-50 .v3-mini-head { color: var(--santai-orange-700); }
+
+/* ─── Three-language badge ───────────────────────────── */
+.v3-meaning {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 9px 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.88;
+}
+.v3-meaning .lang {
+  font-family: var(--font-display);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 8.5px;
+  margin-right: 5px;
+  opacity: 0.6;
+}
+.v3-meaning .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.55; }
+
+/* ─── Photo containers ──────────────────────────────── */
+.v3-photo {
+  position: relative;
+  background: linear-gradient(135deg, var(--santai-blue-100), var(--santai-cream-200));
+  color: var(--santai-blue-700);
+  overflow: hidden;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.v3-photo--warm { background: linear-gradient(135deg, var(--santai-orange-300), var(--santai-brown-300)); color: var(--santai-cream-50); }
+.v3-photo--dark { background: linear-gradient(135deg, var(--santai-blue-900), var(--santai-blue-700)); color: var(--santai-cream-200); }
+.v3-photo--brown { background: linear-gradient(135deg, var(--santai-brown-500), var(--santai-brown-700)); color: var(--santai-cream-200); }
+.v3-photo--green { background: linear-gradient(135deg, var(--santai-green-300), var(--santai-green-500)); color: var(--santai-cream-50); }
+.v3-photo--cream { background: linear-gradient(135deg, var(--santai-cream-50), var(--santai-cream-200)); color: var(--santai-brown-500); }
+.v3-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v3-photo__caption {
+  position: absolute;
+  left: 10px; bottom: 10px;
+  background: rgba(20,30,42,0.75);
+  color: var(--santai-cream-100);
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 2px;
+  z-index: 2;
+  backdrop-filter: blur(3px);
+}
+
+/* Photo brief mode — show placeholder text + numbered photo slots */
+.v3-photo__brief {
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed currentColor;
+  opacity: 0.7;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 14px;
+  z-index: 3;
+  pointer-events: none;
+}
+.photo-brief-on .v3-photo__brief { display: flex; }
+.photo-brief-on .v3-photo > img { opacity: 0.18; }
+.v3-photo__brief .v3-photo__bnum {
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+}
+.v3-photo__brief .v3-photo__bdesc {
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  max-width: 80%;
+}
+.v3-photo__brief .v3-photo__btag {
+  font-family: var(--font-display);
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* ─── Cards / blocks ─────────────────────────────────── */
+.v3-card {
+  background: rgba(247,242,228,0.06);
+  border: 1px solid rgba(247,242,228,0.16);
+  border-radius: 8px;
+  padding: 18px;
+}
+.v3.t-cream .v3-card, .v3.t-cream-50 .v3-card {
+  background: var(--santai-cream-50);
+  border-color: rgba(63,23,4,0.10);
+}
+.v3-card--brown {
+  background: var(--santai-brown-700);
+  color: var(--santai-cream-100);
+  border-color: transparent;
+}
+.v3-card--orange {
+  background: var(--santai-orange-300);
+  color: var(--santai-brown-700);
+  border-color: transparent;
+}
+.v3-card--blue {
+  background: var(--santai-blue);
+  color: var(--santai-cream-100);
+  border-color: transparent;
+}
+
+/* ─── Chip (small) ───────────────────────────────────── */
+.v3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.v3-chip--filled {
+  background: var(--santai-orange);
+  color: var(--santai-brown-900);
+  border-color: var(--santai-orange);
+}
+
+/* ─── Equation block (signature brand device) ───────── */
+.v3-eq {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.v3-eq .op { font-family: var(--font-serif-elegant); font-weight: 500; font-style: italic; opacity: 0.6; }
+.v3-eq .res { color: var(--santai-orange); }
+
+/* ─── Dotted divider (between sections) ──────────────── */
+.v3-dots {
+  height: 1px;
+  background-image: linear-gradient(to right, currentColor 0 4px, transparent 4px 10px);
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  opacity: 0.32;
+  border: 0;
+  margin: 0;
+}
+
+/* ─── Numbered table-of-contents ─────────────────────── */
+.v3-toc {
+  display: grid;
+  gap: 10px;
+}
+.v3-toc__row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 6px 12px 0;
+  border-bottom: 1px dashed currentColor;
+  border-color: rgba(255,255,255,0.18);
+  position: relative;
+}
+.v3.t-cream .v3-toc__row, .v3.t-cream-50 .v3-toc__row {
+  border-color: rgba(63,23,4,0.18);
+}
+.v3-toc__row--on::before {
+  content: ""; position: absolute; left: -10px; top: 50%;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--santai-orange);
+  transform: translateY(-50%);
+}
+.v3-toc__floor {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--santai-orange-300);
+}
+.v3.t-cream .v3-toc__floor, .v3.t-cream-50 .v3-toc__floor { color: var(--santai-orange-700); }
+.v3-toc__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.005em;
+  color: inherit;
+  line-height: 1.15;
+}
+.v3-toc__title em {
+  display: block;
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0;
+  opacity: 0.72;
+  margin-top: 3px;
+}
+.v3-toc__pg {
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--santai-orange-300);
+  letter-spacing: 0;
+}
+.v3.t-cream .v3-toc__pg, .v3.t-cream-50 .v3-toc__pg { color: var(--santai-orange-700); }
+
+/* ─── Catalog cards (take-home shelf) ──────────────── */
+.v3-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v3-cat__img {
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.v3-cat__row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+.v3-cat__name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 13px;
+  color: inherit;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+.v3-cat__sku {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--santai-orange-300);
+  margin-top: 2px;
+}
+.v3.t-cream .v3-cat__sku, .v3.t-cream-50 .v3-cat__sku { color: var(--santai-orange-700); }
+.v3-cat__desc {
+  font-family: var(--font-serif-body);
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.78;
+  margin: 0;
+}
+.v3-cat__price {
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--santai-orange-300);
+  letter-spacing: 0;
+}
+.v3.t-cream .v3-cat__price, .v3.t-cream-50 .v3-cat__price { color: var(--santai-orange-700); }
+.v3-cat--hide-price .v3-cat__price { display: none; }
+
+/* ─── Han toggle (Chinese 三代) ──────────────────────── */
+.hide-han .han, .hide-han .v3-han { display: none !important; }
+
+/* ─── Brand mark stamp (used on covers / dividers) ───── */
+.v3-stamp {
+  position: relative;
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0.55;
+}
+.v3-stamp__inner {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  border: 1px dashed currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-size: 9px;
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  padding: 6px;
+}
+
+/* ─── Specimen / menu list rows ─────────────────────── */
+.v3-menu-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dashed currentColor;
+  border-color: rgba(247,242,228,0.18);
+}
+.v3.t-cream .v3-menu-row, .v3.t-cream-50 .v3-menu-row { border-color: rgba(63,23,4,0.18); }
+.v3-menu-row__num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--santai-orange-300);
+  width: 24px;
+}
+.v3.t-cream .v3-menu-row__num, .v3.t-cream-50 .v3-menu-row__num { color: var(--santai-orange-700); }
+.v3-menu-row__name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.v3-menu-row__name em {
+  display: block;
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 11px;
+  opacity: 0.72;
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+}
+.v3-menu-row__diet {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.v3-menu-row__price {
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--santai-orange-300);
+}
+.v3.t-cream .v3-menu-row__price, .v3.t-cream-50 .v3-menu-row__price { color: var(--santai-orange-700); }
+
+/* ─── Asset-brief panel (print-prep page) ───────────── */
+.brief-page {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  background: var(--santai-cream-100);
+  color: var(--santai-brown-700);
+  overflow: hidden;
+  padding: 56px;
+  box-sizing: border-box;
+  font-family: var(--font-serif-body);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.brief-h {
+  font-family: var(--font-serif-display);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px 0;
+}
+.brief-h em {
+  font-family: var(--font-serif-elegant);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--santai-blue-700);
+}
+.brief-table {
+  display: grid;
+  grid-template-columns: 36px 1.5fr 2fr 0.8fr 0.6fr;
+  font-size: 10.5px;
+  line-height: 1.45;
+  border-top: 1px solid var(--santai-brown-700);
+  border-bottom: 1px solid var(--santai-brown-700);
+}
+.brief-table > div {
+  padding: 7px 10px 7px 0;
+  border-bottom: 1px dashed rgba(63,23,4,0.18);
+}
+.brief-table__head {
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--santai-blue-700);
+  border-bottom: 1px solid var(--santai-brown-700);
+}
+.brief-spec-box {
+  border: 1px solid rgba(63,23,4,0.18);
+  padding: 14px 16px;
+  background: var(--santai-cream-50);
+}
+.brief-spec-box h4 {
+  margin: 0 0 6px 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--santai-orange-700);
+}
+.brief-spec-box p {
+  font-family: var(--font-serif-body);
+  font-size: 11.5px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ─── Sign-off panel (used on costume page) ─────────── */
+.v3-signoff {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 22px;
+  background: var(--santai-orange);
+  color: var(--santai-brown-900);
+  border-radius: 4px;
+}
+
+/* helpers */
+.v3 .stack { display: flex; flex-direction: column; }
+.v3 .row { display: flex; }
+.v3 .gap-4 { gap: 4px; } .v3 .gap-8 { gap: 8px; } .v3 .gap-12 { gap: 12px; } .v3 .gap-16 { gap: 16px; } .v3 .gap-20 { gap: 20px; } .v3 .gap-24 { gap: 24px; } .v3 .gap-32 { gap: 32px; }
+.v3 .mt-8 { margin-top: 8px; } .v3 .mt-12 { margin-top: 12px; } .v3 .mt-16 { margin-top: 16px; } .v3 .mt-24 { margin-top: 24px; } .v3 .mt-32 { margin-top: 32px; }
+
+/* Han Chinese script display utility */
+.v3-han {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Motif overrides for V3 (positioning) */
+.v3-motif {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.v3.t-navy .v3-motif, .v3.t-brown .v3-motif, .v3.t-blue .v3-motif {
+  filter: brightness(0) saturate(100%) invert(94%) sepia(7%) saturate(411%) hue-rotate(7deg);
+  mix-blend-mode: normal;
+}
+.v3.t-cream .v3-motif, .v3.t-cream-50 .v3-motif {
+  mix-blend-mode: multiply;
+}

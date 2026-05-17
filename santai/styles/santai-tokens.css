@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Santai — Colors & Type tokens
+   Sarawak family-dining restaurant. Three-generations heritage,
+   leisurely vibe (santai = "relaxed/easygoing" in Malay).
+   ========================================================================== */
+
+/* ---------- Brand fonts (per Santai Typography spec) ----------
+   The Santai Typography PDF specifies:
+   - Agrandir (Medium) — display headlines ("TYPOGRAPHY", "Main Dishes")
+   - Libre Baskerville — serif wordmark + editorial body
+   - Source Serif Pro — long-form narrative body
+   - Codex — decorative display
+   - Castiloga — decorative display caps
+   Libre Baskerville and Source Serif Pro are Google-hosted (used directly).
+   Agrandir, Codex, and Castiloga are licensed; we substitute the closest
+   Google Fonts match below and FLAG the substitution. Drop licensed
+   .woff2 files into fonts/ and replace these @font-face stacks.
+     - Agrandir   → Familjen Grotesk (geometric, slightly humanist)
+     - Codex      → Cormorant Garamond (high-contrast serif display)
+     - Castiloga  → Playfair Display (Didone-leaning serif display)
+*/
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Familjen+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;700;900&family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---------- Brand palette (provided) ---------- */
+  --santai-blue:        #5a89a1;   /* logo background, navy-leaning teal */
+  --santai-blue-light:  #a2c6d3;   /* tints, leaf line work, soft fills */
+  --santai-brown:       #3f1704;   /* deep cocoa, body text on cream */
+  --santai-orange:      #d98c3f;   /* accent, "FREE", warm CTA */
+  --santai-green:       #3e6d5d;   /* forest green, pandan leaf accent */
+  --santai-cream:       #f7f2e4;   /* off-white surface, paper warmth */
+
+  /* ---------- Extended scale (derived) ---------- */
+  --santai-blue-900:    #2c4856;
+  --santai-blue-700:    #406478;
+  --santai-blue-500:    #5a89a1;
+  --santai-blue-300:    #a2c6d3;
+  --santai-blue-100:    #d6e6ec;
+
+  --santai-brown-900:   #2a0f02;
+  --santai-brown-700:   #3f1704;
+  --santai-brown-500:   #6b3a22;
+  --santai-brown-300:   #a06846;
+  --santai-brown-100:   #d9b89a;   /* "monkey-head" wood-frame fill */
+
+  --santai-orange-700:  #b5722d;
+  --santai-orange-500:  #d98c3f;
+  --santai-orange-300:  #ecb681;
+
+  --santai-green-700:   #2c5345;
+  --santai-green-500:   #3e6d5d;
+  --santai-green-300:   #7fa298;
+
+  --santai-cream-50:    #fdfaf1;
+  --santai-cream-100:   #f7f2e4;
+  --santai-cream-200:   #ece4cd;
+
+  /* ---------- Semantic — light surfaces (default) ---------- */
+  --bg:           var(--santai-cream-100);
+  --bg-elevated:  var(--santai-cream-50);
+  --bg-sunken:    var(--santai-cream-200);
+  --surface-dark: var(--santai-brown-700);   /* "monkey-card" voucher fill */
+  --surface-night:var(--santai-blue-900);    /* navy hero backgrounds */
+
+  --fg:           var(--santai-brown-700);
+  --fg-muted:     #6b4a36;
+  --fg-subtle:    #9a7f6a;
+  --fg-on-dark:   var(--santai-cream-100);
+  --fg-on-blue:   #ffffff;
+  --fg-on-brown:  var(--santai-cream-100);
+
+  --accent:       var(--santai-orange);
+  --accent-warm:  var(--santai-orange);
+  --accent-cool:  var(--santai-blue);
+  --accent-leaf:  var(--santai-green);
+
+  --border:       rgba(63, 23, 4, 0.14);
+  --border-strong:rgba(63, 23, 4, 0.32);
+  --divider:      rgba(63, 23, 4, 0.08);
+
+  /* ---------- Typography families (per Santai Typography spec) ---------- */
+  --font-display:        'Familjen Grotesk', 'Agrandir', system-ui, sans-serif;  /* "TYPOGRAPHY", "Main Dishes" — Agrandir substitute */
+  --font-serif:          'Libre Baskerville', Georgia, serif;                    /* wordmark "Santai", editorial */
+  --font-serif-body:     'Source Serif Pro', 'Libre Baskerville', Georgia, serif; /* long-form narrative body */
+  --font-serif-elegant:  'Cormorant Garamond', 'Codex', Georgia, serif;          /* decorative display — Codex substitute */
+  --font-serif-display:  'Playfair Display', 'Castiloga', Georgia, serif;        /* high-contrast caps display — Castiloga substitute */
+  --font-script:         'Caveat', 'Brush Script MT', cursive;                   /* "for you!" warm marginalia */
+  --font-body:           'Source Serif Pro', 'Inter', system-ui, sans-serif;     /* default body, leaning serif per brand */
+
+  /* ---------- Type scale ---------- */
+  --fs-hero:      clamp(56px, 9vw, 128px);
+  --fs-display-1: clamp(40px, 6vw, 88px);
+  --fs-display-2: clamp(32px, 4.5vw, 64px);
+  --fs-h1:        clamp(28px, 3.2vw, 44px);
+  --fs-h2:        clamp(22px, 2.4vw, 32px);
+  --fs-h3:        20px;
+  --fs-h4:        17px;
+  --fs-body:      16px;
+  --fs-small:     14px;
+  --fs-micro:     12px;
+
+  --lh-tight:     1.05;
+  --lh-snug:      1.2;
+  --lh-normal:    1.45;
+  --lh-loose:     1.65;
+
+  --tr-shout:     0.005em;     /* tight on big condensed display */
+  --tr-tag:       0.22em;      /* wide tracking on small caps taglines */
+  --tr-body:      0;
+
+  /* ---------- Spacing (4-pt scale) ---------- */
+  --sp-1: 4px;   --sp-2: 8px;  --sp-3: 12px;  --sp-4: 16px;
+  --sp-5: 20px;  --sp-6: 24px; --sp-8: 32px;  --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  /* ---------- Radii ---------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+  --r-blob: 48% 52% 60% 40% / 55% 45% 55% 45%;  /* "monkey-head" voucher silhouette feel */
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm:   0 1px 2px rgba(63,23,4,0.08), 0 1px 1px rgba(63,23,4,0.04);
+  --shadow-md:   0 6px 18px -6px rgba(63,23,4,0.18), 0 2px 6px rgba(63,23,4,0.08);
+  --shadow-lg:   0 20px 40px -12px rgba(63,23,4,0.28), 0 6px 14px rgba(63,23,4,0.12);
+  --shadow-glow: 0 0 0 4px rgba(217,140,63,0.18);     /* warm orange focus halo */
+  --shadow-inner-card: inset 0 0 0 2px rgba(247,242,228,0.18); /* paper inner stroke on dark */
+
+  /* ---------- Motion ---------- */
+  --ease-out:   cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in:    cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  --ease-soft:  cubic-bezier(0.4, 0.0, 0.2, 1);
+  --dur-fast:   140ms;
+  --dur-base:   220ms;
+  --dur-slow:   420ms;
+}
+
+/* ==========================================================================
+   Semantic element styles
+   ========================================================================== */
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Editorial wordmark — the "Santai" lockup feel */
+.wordmark {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1;
+}
+
+/* Big shouty headline — flyers, banners */
+.shout {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-shout);
+  text-transform: uppercase;
+}
+.shout--hero { font-size: var(--fs-hero); }
+
+/* Small-caps tracked tagline — "EVERY WEDNESDAY", "Terms & Conditions" */
+.tagline {
+  font-family: var(--font-serif-elegant);
+  font-weight: 500;
+  letter-spacing: var(--tr-tag);
+  text-transform: uppercase;
+  font-size: var(--fs-small);
+}
+
+/* Warm script accent */
+.script {
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1;
+  color: var(--santai-cream-100);
+}
+
+h1, .h1 { font-family: var(--font-serif); font-weight: 700; font-size: var(--fs-h1); line-height: var(--lh-snug); letter-spacing: -0.005em; }
+h2, .h2 { font-family: var(--font-serif); font-weight: 600; font-size: var(--fs-h2); line-height: var(--lh-snug); }
+h3, .h3 { font-family: var(--font-body);  font-weight: 700; font-size: var(--fs-h3); line-height: var(--lh-snug); }
+h4, .h4 { font-family: var(--font-body);  font-weight: 600; font-size: var(--fs-h4); line-height: var(--lh-snug); }
+
+p, .body { font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-normal); }
+.small   { font-size: var(--fs-small); }
+.micro   { font-size: var(--fs-micro); letter-spacing: 0.04em; }
+
+a { color: var(--santai-blue-700); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--santai-orange-700); }
+
+::selection { background: var(--santai-orange-300); color: var(--santai-brown-900); }
